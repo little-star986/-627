@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="hero">
+    <text class="eyebrow">EBOOK FINDER</text>
+    <text class="title">电子书名搜索器</text>
+    <text class="subtitle">输入书名、作者或关键词，快速找到对应电子书信息</text>
+  </view>
+
+  <view class="search-panel">
+    <view class="search-box">
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="请输入电子书名，例如：小王子"
+        placeholder-class="placeholder"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+        bindconfirm="onSearch"
+      />
+      <button class="clear-btn" wx:if="{{keyword}}" bindtap="onClear">清空</button>
+    </view>
+
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="summary" wx:if="{{hasSearched}}">
+    <text wx:if="{{results.length}}">找到 {{results.length}} 条相关结果</text>
+    <text wx:else>没有找到相关结果</text>
+  </view>
+
+  <view class="result-list" wx:if="{{results.length}}">
+    <view class="book-card" wx:for="{{results}}" wx:key="id">
+      <view class="book-cover">
+        <text>{{item.shortName}}</text>
+      </view>
+      <view class="book-info">
+        <text class="book-title">{{item.title}}</text>
+        <text class="book-meta">{{item.author}} · {{item.category}}</text>
+        <text class="book-desc">{{item.description}}</text>
+        <view class="tag-row">
+          <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:elif="{{hasSearched}}">
+    <text class="empty-title">换个关键词试试</text>
+    <text class="empty-text">可以搜索书名、作者、分类，例如：文学、心理、管理、科幻。</text>
+  </view>
+
+  <view class="recommend" wx:else>
+    <text class="section-title">热门示例</text>
+    <view class="chip-row">
+      <button class="chip" wx:for="{{hotKeywords}}" wx:key="*this" data-keyword="{{item}}" bindtap="onHotKeywordTap">{{item}}</button>
+    </view>
+  </view>
+</view>
